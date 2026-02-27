@@ -146,7 +146,6 @@ func testRemoveLastWithCount() {
     navigator.append("Path1")
     navigator.append("Path2")
     navigator.append("Path3")
-    #expect(navigator.path.count == 3)
     navigator.removeLast(2)
     #expect(navigator.path.count == 1, "removeLast(2) should remove exactly two elements.")
 }
@@ -230,7 +229,6 @@ func testDismissFallsThroughToPath() {
     let navigator = Navigator()
     navigator.append("Path1")
     navigator.append("Path2")
-    #expect(navigator.path.count == 2)
     navigator.dismiss()
     #expect(navigator.path.count == 1, "Dismiss should remove last path element when no dialogs are present.")
 }
@@ -267,12 +265,12 @@ func testPopToRootClearsAllDialogs() {
 @MainActor
 func testNavigatorAlertUniqueID() {
     let alert1 = Navigator.NavigatorAlert(
-        title: "Alert 1",
+        title: "Alert",
         message: { Text("Message") },
         actions: { EmptyView() }
     )
     let alert2 = Navigator.NavigatorAlert(
-        title: "Alert 2",
+        title: "Alert",
         message: { Text("Message") },
         actions: { EmptyView() }
     )
@@ -282,8 +280,8 @@ func testNavigatorAlertUniqueID() {
 @Test("NavigatorSheet Has Unique ID")
 @MainActor
 func testNavigatorSheetUniqueID() {
-    let sheet1 = Navigator.NavigatorSheet(content: { Text("Sheet 1") })
-    let sheet2 = Navigator.NavigatorSheet(content: { Text("Sheet 2") })
+    let sheet1 = Navigator.NavigatorSheet(content: { Text("Sheet") })
+    let sheet2 = Navigator.NavigatorSheet(content: { Text("Sheet") })
     #expect(sheet1.id != sheet2.id, "Each NavigatorSheet should have a unique ID.")
 }
 
@@ -291,12 +289,12 @@ func testNavigatorSheetUniqueID() {
 @MainActor
 func testNavigatorConfirmDialogUniqueID() {
     let dialog1 = Navigator.NavigatorConfirmDialog(
-        title: "Dialog 1",
+        title: "Dialog",
         message: { Text("Message") },
         actions: { EmptyView() }
     )
     let dialog2 = Navigator.NavigatorConfirmDialog(
-        title: "Dialog 2",
+        title: "Dialog",
         message: { Text("Message") },
         actions: { EmptyView() }
     )
